@@ -1,57 +1,57 @@
 ---
-title: Updating Objects in State
+title: تحديث الكائنات في الحالة
 ---
 
 <Intro>
 
-State can hold any kind of JavaScript value, including objects. But you shouldn't change objects that you hold in the React state directly. Instead, when you want to update an object, you need to create a new one (or make a copy of an existing one), and then set the state to use that copy.
+يمكن أن تحتوي الحالة على أي نوع من قيم JavaScript، بما في ذلك الكائنات. لكن ينبغي ألا تعدّل مباشرةً الكائنات التي تحتفظ بها في حالة React. بدلًا من ذلك، عندما تريد تحديث كائن، عليك إنشاء كائن جديد (أو إنشاء نسخة من كائن موجود)، ثم ضبط الحالة لاستخدام تلك النسخة.
 
 </Intro>
 
 <YouWillLearn>
 
-- How to correctly update an object in React state
-- How to update a nested object without mutating it
-- What immutability is, and how not to break it
-- How to make object copying less repetitive with Immer
+- كيفية تحديث كائن في حالة React بطريقة صحيحة
+- كيفية تحديث كائن متداخل دون تعديله مباشرةً
+- ما المقصود بعدم القابلية للتغيير (Immutability)، وكيف تحافظ عليها
+- كيفية تقليل تكرار نسخ الكائنات باستخدام Immer
 
 </YouWillLearn>
 
-## What's a mutation? {/*whats-a-mutation*/}
+## ما المقصود بالتعديل (Mutation)؟ {/*whats-a-mutation*/}
 
-You can store any kind of JavaScript value in state.
+يمكنك تخزين أي نوع من قيم JavaScript في الحالة.
 
 ```js
 const [x, setX] = useState(0);
 ```
 
-So far you've been working with numbers, strings, and booleans. These kinds of JavaScript values are "immutable", meaning unchangeable or "read-only". You can trigger a re-render to _replace_ a value:
+حتى الآن، تعاملت مع الأعداد والسلاسل النصية والقيم المنطقية. هذه الأنواع من قيم JavaScript «غير قابلة للتغيير» (immutable)، أي لا يمكن تغييرها، أو إنها «للقراءة فقط» (read-only). يمكنك تشغيل إعادة التصيير (re-render) _لاستبدال_ قيمة:
 
 ```js
 setX(5);
 ```
 
-The `x` state changed from `0` to `5`, but the _number `0` itself_ did not change. It's not possible to make any changes to the built-in primitive values like numbers, strings, and booleans in JavaScript.
+تغيّرت قيمة الحالة `x` من `0` إلى `5`، لكن _العدد `0` نفسه_ لم يتغير. لا يمكن إجراء أي تغييرات على القيم البدائية المضمّنة في JavaScript، مثل الأعداد والسلاسل النصية والقيم المنطقية.
 
-Now consider an object in state:
+والآن، لننظر إلى كائن موجود في الحالة:
 
 ```js
 const [position, setPosition] = useState({ x: 0, y: 0 });
 ```
 
-Technically, it is possible to change the contents of _the object itself_. **This is called a mutation:**
+من الناحية التقنية، يمكنك تغيير محتويات _الكائن نفسه_. **ويُسمّى ذلك تعديلًا (Mutation):**
 
 ```js
 position.x = 5;
 ```
 
-However, although objects in React state are technically mutable, you should treat them **as if** they were immutable--like numbers, booleans, and strings. Instead of mutating them, you should always replace them.
+لكن رغم أن الكائنات الموجودة في حالة React قابلة للتعديل من الناحية التقنية، ينبغي أن تتعامل معها **كما لو كانت** غير قابلة للتغيير، مثل الأعداد والقيم المنطقية والسلاسل النصية. وبدلًا من تعديلها مباشرةً، ينبغي لك دائمًا استبدالها بكائنات جديدة.
 
-## Treat state as read-only {/*treat-state-as-read-only*/}
+## تعامل مع الحالة على أنها للقراءة فقط {/*treat-state-as-read-only*/}
 
-In other words, you should **treat any JavaScript object that you put into state as read-only.**
+بعبارة أخرى، ينبغي لك **التعامل مع أي كائن JavaScript تضعه في الحالة على أنه للقراءة فقط.**
 
-This example holds an object in state to represent the current pointer position. The red dot is supposed to move when you touch or move the cursor over the preview area. But the dot stays in the initial position:
+يحتفظ هذا المثال بكائن في الحالة لتمثيل موضع المؤشر الحالي. من المفترض أن تتحرك النقطة الحمراء عندما تلمس منطقة المعاينة أو تحرّك المؤشر فوقها. لكن النقطة تبقى في موضعها الأولي:
 
 <Sandpack>
 
@@ -95,7 +95,7 @@ body { margin: 0; padding: 0; height: 250px; }
 
 </Sandpack>
 
-The problem is with this bit of code.
+تكمن المشكلة في الجزء التالي من الشيفرة.
 
 ```js
 onPointerMove={e => {
@@ -104,9 +104,9 @@ onPointerMove={e => {
 }}
 ```
 
-This code modifies the object assigned to `position` from [the previous render.](/learn/state-as-a-snapshot#rendering-takes-a-snapshot-in-time) But without using the state setting function, React has no idea that object has changed. So React does not do anything in response. It's like trying to change the order after you've already eaten the meal. While mutating state can work in some cases, we don't recommend it. You should treat the state value you have access to in a render as read-only.
+يعدّل هذا الكود الكائن المسند إلى `position` من [عملية التصيير السابقة.](/learn/state-as-a-snapshot#rendering-takes-a-snapshot-in-time) لكن من دون استخدام دالة ضبط الحالة، لن يعرف React أن هذا الكائن قد تغيّر. لذلك لن يفعل React أي شيء استجابةً لهذا التغيير. يشبه الأمر محاولة تغيير طلبك بعد أن انتهيت بالفعل من تناول وجبتك. رغم أن تعديل الحالة مباشرةً قد ينجح في بعض الحالات، فإننا لا ننصح بذلك. ينبغي لك التعامل مع قيمة الحالة التي يمكنك الوصول إليها أثناء التصيير على أنها للقراءة فقط.
 
-To actually [trigger a re-render](/learn/state-as-a-snapshot#setting-state-triggers-renders) in this case, **create a *new* object and pass it to the state setting function:**
+لتشغيل [إعادة التصيير](/learn/state-as-a-snapshot#setting-state-triggers-renders) فعليًا في هذه الحالة، **أنشئ كائنًا *جديدًا* ومرّره إلى دالة ضبط الحالة:**
 
 ```js
 onPointerMove={e => {
@@ -117,12 +117,12 @@ onPointerMove={e => {
 }}
 ```
 
-With `setPosition`, you're telling React:
+باستخدام `setPosition`، فأنت تخبر React بما يلي:
 
-* Replace `position` with this new object
-* And render this component again
+* استبدل قيمة `position` بهذا الكائن الجديد.
+* أعد تصيير هذا المكوّن.
 
-Notice how the red dot now follows your pointer when you touch or hover over the preview area:
+لاحظ كيف أصبحت النقطة الحمراء تتبع مؤشرك عندما تلمس منطقة المعاينة أو تحرّك المؤشر فوقها:
 
 <Sandpack>
 
@@ -170,16 +170,16 @@ body { margin: 0; padding: 0; height: 250px; }
 
 <DeepDive>
 
-#### Local mutation is fine {/*local-mutation-is-fine*/}
+#### التعديل المحلي مقبول {/*local-mutation-is-fine*/}
 
-Code like this is a problem because it modifies an *existing* object in state:
+الشيفرة التالية تسبب مشكلة لأنها تعدّل كائنًا *موجودًا بالفعل* في الحالة:
 
 ```js
 position.x = e.clientX;
 position.y = e.clientY;
 ```
 
-But code like this is **absolutely fine** because you're mutating a fresh object you have *just created*:
+لكن الشيفرة التالية **مقبولة تمامًا** لأنك تعدّل كائنًا جديدًا أنشأته *للتو*:
 
 ```js
 const nextPosition = {};
@@ -188,7 +188,7 @@ nextPosition.y = e.clientY;
 setPosition(nextPosition);
 ```
 
-In fact, it is completely equivalent to writing this:
+في الواقع، هذه الشيفرة مكافئة تمامًا لكتابة ما يلي:
 
 ```js
 setPosition({
@@ -197,15 +197,15 @@ setPosition({
 });
 ```
 
-Mutation is only a problem when you change *existing* objects that are already in state. Mutating an object you've just created is okay because *no other code references it yet.* Changing it isn't going to accidentally impact something that depends on it. This is called a "local mutation". You can even do local mutation [while rendering.](/learn/keeping-components-pure#local-mutation-your-components-little-secret) Very convenient and completely okay!
+لا يصبح التعديل المباشر (Mutation) مشكلة إلا عندما تغيّر كائنات *موجودة بالفعل* في الحالة. أما تعديل كائن أنشأته للتو فهو أمر مقبول، لأن *أي شيفرة أخرى لا تشير إليه بعد.* لذلك لن يؤدي تغييره إلى التأثير عن طريق الخطأ في شيء يعتمد عليه. يُسمّى هذا «التعديل المحلي» (local mutation). يمكنك حتى إجراء تعديل محلي [أثناء التصيير.](/learn/keeping-components-pure#local-mutation-your-components-little-secret) وهذا مريح جدًا ومقبول تمامًا!
 
 </DeepDive>
 
-## Copying objects with the spread syntax {/*copying-objects-with-the-spread-syntax*/}
+## نسخ الكائنات باستخدام صياغة الانتشار (Spread) {/*copying-objects-with-the-spread-syntax*/}
 
-In the previous example, the `position` object is always created fresh from the current cursor position. But often, you will want to include *existing* data as a part of the new object you're creating. For example, you may want to update *only one* field in a form, but keep the previous values for all other fields.
+في المثال السابق، يُنشأ كائن `position` من جديد دائمًا اعتمادًا على موضع المؤشر الحالي. لكنك غالبًا ما ستحتاج إلى تضمين بيانات *موجودة مسبقًا* ضمن الكائن الجديد الذي تنشئه. على سبيل المثال، قد ترغب في تحديث *حقل واحد فقط* في نموذج، مع الاحتفاظ بالقيم السابقة لجميع الحقول الأخرى.
 
-These input fields don't work because the `onChange` handlers mutate the state:
+حقول الإدخال هذه لا تعمل لأن معالجات `onChange` تعدّل الحالة مباشرةً:
 
 <Sandpack>
 
@@ -271,13 +271,13 @@ input { margin-left: 5px; margin-bottom: 5px; }
 
 </Sandpack>
 
-For example, this line mutates the state from a past render:
+على سبيل المثال، يعدّل هذا السطر الحالة من عملية تصيير سابقة:
 
 ```js
 person.firstName = e.target.value;
 ```
 
-The reliable way to get the behavior you're looking for is to create a new object and pass it to `setPerson`. But here, you want to also **copy the existing data into it** because only one of the fields has changed:
+الطريقة الموثوقة للحصول على السلوك الذي تريده هي إنشاء كائن جديد وتمريره إلى `setPerson`. لكنك تحتاج هنا أيضًا إلى **نسخ البيانات الموجودة مسبقًا إليه**، لأن حقلًا واحدًا فقط هو الذي تغيّر:
 
 ```js
 setPerson({
@@ -287,7 +287,7 @@ setPerson({
 });
 ```
 
-You can use the `...` [object spread](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax#spread_in_object_literals) syntax so that you don't need to copy every property separately.
+يمكنك استخدام صياغة [انتشار الكائنات (object spread)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax#spread_in_object_literals) باستخدام `...`، حتى لا تضطر إلى نسخ كل خاصية على حدة.
 
 ```js
 setPerson({
@@ -296,9 +296,9 @@ setPerson({
 });
 ```
 
-Now the form works!
+والآن أصبح النموذج يعمل!
 
-Notice how you didn't declare a separate state variable for each input field. For large forms, keeping all data grouped in an object is very convenient--as long as you update it correctly!
+لاحظ أنك لم تعرّف متغير حالة منفصلًا لكل حقل إدخال. في النماذج الكبيرة، يكون جمع جميع البيانات داخل كائن واحد أمرًا مريحًا جدًا، ما دمت تحدّثه بالطريقة الصحيحة!
 
 <Sandpack>
 
@@ -373,13 +373,13 @@ input { margin-left: 5px; margin-bottom: 5px; }
 
 </Sandpack>
 
-Note that the `...` spread syntax is "shallow"--it only copies things one level deep. This makes it fast, but it also means that if you want to update a nested property, you'll have to use it more than once.
+لاحظ أن صياغة الانتشار `...` تنفّذ نسخًا «سطحيًا» (shallow)، أي إنها تنسخ مستوى واحدًا فقط من الخصائص. وهذا ما يجعلها سريعة، لكنه يعني أيضًا أنك ستحتاج إلى استخدامها أكثر من مرة إذا أردت تحديث خاصية متداخلة.
 
 <DeepDive>
 
-#### Using a single event handler for multiple fields {/*using-a-single-event-handler-for-multiple-fields*/}
+#### استخدام معالج أحداث واحد لعدة حقول {/*using-a-single-event-handler-for-multiple-fields*/}
 
-You can also use the `[` and `]` braces inside your object definition to specify a property with a dynamic name. Here is the same example, but with a single event handler instead of three different ones:
+يمكنك أيضًا استخدام القوسين `[` و`]` داخل تعريف الكائن لتحديد خاصية ذات اسم ديناميكي. إليك المثال نفسه، ولكن باستخدام معالج أحداث واحد بدلًا من ثلاثة معالجات مختلفة:
 
 <Sandpack>
 
@@ -443,13 +443,13 @@ input { margin-left: 5px; margin-bottom: 5px; }
 
 </Sandpack>
 
-Here, `e.target.name` refers to the `name` property given to the `<input>` DOM element.
+هنا، تشير `e.target.name` إلى الخاصية `name` المحددة لعنصر DOM من النوع `<input>`.
 
 </DeepDive>
 
-## Updating a nested object {/*updating-a-nested-object*/}
+## تحديث كائن متداخل {/*updating-a-nested-object*/}
 
-Consider a nested object structure like this:
+تأمل بنية كائن متداخل مثل البنية التالية:
 
 ```js
 const [person, setPerson] = useState({
@@ -462,13 +462,13 @@ const [person, setPerson] = useState({
 });
 ```
 
-If you wanted to update `person.artwork.city`, it's clear how to do it with mutation:
+إذا أردت تحديث `person.artwork.city`، فمن الواضح كيفية تنفيذ ذلك عن طريق التعديل المباشر:
 
 ```js
 person.artwork.city = 'New Delhi';
 ```
 
-But in React, you treat state as immutable! In order to change `city`, you would first need to produce the new `artwork` object (pre-populated with data from the previous one), and then produce the new `person` object which points at the new `artwork`:
+لكن في React، عليك التعامل مع الحالة على أنها غير قابلة للتغيير! لتغيير `city`، عليك أولًا إنشاء كائن `artwork` جديد (مع ملئه مسبقًا ببيانات الكائن السابق)، ثم إنشاء كائن `person` جديد يشير إلى كائن `artwork` الجديد:
 
 ```js
 const nextArtwork = { ...person.artwork, city: 'New Delhi' };
@@ -476,7 +476,7 @@ const nextPerson = { ...person, artwork: nextArtwork };
 setPerson(nextPerson);
 ```
 
-Or, written as a single function call:
+أو يمكنك كتابة ذلك في استدعاء دالة واحد:
 
 ```js
 setPerson({
@@ -488,7 +488,7 @@ setPerson({
 });
 ```
 
-This gets a bit wordy, but it works fine for many cases:
+قد تبدو هذه الشيفرة مطوّلة بعض الشيء، لكنها تعمل جيدًا في كثير من الحالات:
 
 <Sandpack>
 
@@ -598,9 +598,9 @@ img { width: 200px; height: 200px; }
 
 <DeepDive>
 
-#### Objects are not really nested {/*objects-are-not-really-nested*/}
+#### الكائنات ليست متداخلة فعلًا {/*objects-are-not-really-nested*/}
 
-An object like this appears "nested" in code:
+قد يبدو كائن مثل هذا «متداخلًا» في الشيفرة:
 
 ```js
 let obj = {
@@ -613,7 +613,7 @@ let obj = {
 };
 ```
 
-However, "nesting" is an inaccurate way to think about how objects behave. When the code executes, there is no such thing as a "nested" object. You are really looking at two different objects:
+لكن وصف الكائنات بأنها «متداخلة» ليس طريقة دقيقة لفهم سلوكها. عند تنفيذ الشيفرة، لا يوجد في الواقع شيء اسمه كائن «متداخل». ما تراه هو كائنان مختلفان:
 
 ```js
 let obj1 = {
@@ -628,7 +628,7 @@ let obj2 = {
 };
 ```
 
-The `obj1` object is not "inside" `obj2`. For example, `obj3` could "point" at `obj1` too:
+الكائن `obj1` ليس «داخل» `obj2`. فعلى سبيل المثال، يمكن للكائن `obj3` أن «يشير» إلى `obj1` أيضًا:
 
 ```js
 let obj1 = {
@@ -648,13 +648,13 @@ let obj3 = {
 };
 ```
 
-If you were to mutate `obj3.artwork.city`, it would affect both `obj2.artwork.city` and `obj1.city`. This is because `obj3.artwork`, `obj2.artwork`, and `obj1` are the same object. This is difficult to see when you think of objects as "nested". Instead, they are separate objects "pointing" at each other with properties.
+إذا أجريت تعديلًا مباشرًا على `obj3.artwork.city`، فسيتأثر كل من `obj2.artwork.city` و`obj1.city`. والسبب هو أن `obj3.artwork` و`obj2.artwork` و`obj1` تشير جميعها إلى الكائن نفسه. يصعب ملاحظة ذلك عندما تفكر في الكائنات على أنها «متداخلة». لكن الأدق أنها كائنات منفصلة «يشير» بعضها إلى بعض من خلال خصائصها.
 
 </DeepDive>
 
-### Write concise update logic with Immer {/*write-concise-update-logic-with-immer*/}
+### اكتب منطق تحديث مختصرًا باستخدام Immer {/*write-concise-update-logic-with-immer*/}
 
-If your state is deeply nested, you might want to consider [flattening it.](/learn/choosing-the-state-structure#avoid-deeply-nested-state) But, if you don't want to change your state structure, you might prefer a shortcut to nested spreads. [Immer](https://github.com/immerjs/use-immer) is a popular library that lets you write using the convenient but mutating syntax and takes care of producing the copies for you. With Immer, the code you write looks like you are "breaking the rules" and mutating an object:
+إذا كانت الحالة لديك متداخلة بعمق، فقد ترغب في التفكير في [تسطيح بنيتها.](/learn/choosing-the-state-structure#avoid-deeply-nested-state) لكن إذا لم تكن تريد تغيير بنية الحالة، فقد تفضّل استخدام طريقة مختصرة بدلًا من تكرار صياغة الانتشار للكائنات المتداخلة. تُعد [Immer](https://github.com/immerjs/use-immer) مكتبة شائعة تتيح لك الكتابة باستخدام صياغة مريحة تبدو وكأنها تعدّل الكائنات مباشرةً، بينما تتولى هي إنشاء النسخ اللازمة نيابةً عنك. مع Immer، تبدو الشيفرة التي تكتبها وكأنك «تخالف القواعد» وتعدّل كائنًا مباشرةً:
 
 ```js
 updatePerson(draft => {
@@ -662,22 +662,22 @@ updatePerson(draft => {
 });
 ```
 
-But unlike a regular mutation, it doesn't overwrite the past state!
+لكن على خلاف التعديل المباشر المعتاد، فإنها لا تستبدل الحالة السابقة!
 
 <DeepDive>
 
-#### How does Immer work? {/*how-does-immer-work*/}
+#### كيف تعمل Immer؟ {/*how-does-immer-work*/}
 
-The `draft` provided by Immer is a special type of object, called a [Proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy), that "records" what you do with it. This is why you can mutate it freely as much as you like! Under the hood, Immer figures out which parts of the `draft` have been changed, and produces a completely new object that contains your edits.
+الكائن `draft` الذي توفره Immer هو نوع خاص من الكائنات يُسمّى [Proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy)، وهو «يسجّل» التغييرات التي تجريها عليه. ولهذا يمكنك تعديله بحرية كما تشاء! في الخلفية، تحدد Immer الأجزاء التي تغيّرت من `draft`، ثم تنشئ كائنًا جديدًا بالكامل يتضمن تعديلاتك.
 
 </DeepDive>
 
-To try Immer:
+لتجربة Immer:
 
-1. Run `npm install use-immer` to add Immer as a dependency
-2. Then replace `import { useState } from 'react'` with `import { useImmer } from 'use-immer'`
+1. نفّذ الأمر `npm install use-immer` لإضافة Immer كاعتمادية للمشروع.
+2. ثم استبدل `import { useState } from 'react'` بـ `import { useImmer } from 'use-immer'`.
 
-Here is the above example converted to Immer:
+إليك المثال السابق بعد تحويله لاستخدام Immer:
 
 <Sandpack>
 
@@ -790,33 +790,33 @@ img { width: 200px; height: 200px; }
 
 </Sandpack>
 
-Notice how much more concise the event handlers have become. You can mix and match `useState` and `useImmer` in a single component as much as you like. Immer is a great way to keep the update handlers concise, especially if there's nesting in your state, and copying objects leads to repetitive code.
+لاحظ كيف أصبحت معالجات الأحداث أكثر اختصارًا. يمكنك الجمع بين `useState` و`useImmer` في المكوّن نفسه كما تشاء. تُعد Immer طريقة رائعة لإبقاء معالجات التحديث مختصرة، خاصةً عندما تحتوي الحالة على كائنات متداخلة ويؤدي نسخ الكائنات إلى تكرار الشيفرة.
 
 <DeepDive>
 
-#### Why is mutating state not recommended in React? {/*why-is-mutating-state-not-recommended-in-react*/}
+#### لماذا لا يُنصح بتعديل الحالة مباشرةً في React؟ {/*why-is-mutating-state-not-recommended-in-react*/}
 
-There are a few reasons:
+هناك عدة أسباب لذلك:
 
-* **Debugging:** If you use `console.log` and don't mutate state, your past logs won't get clobbered by the more recent state changes. So you can clearly see how state has changed between renders.
-* **Optimizations:** Common React [optimization strategies](/reference/react/memo) rely on skipping work if previous props or state are the same as the next ones. If you never mutate state, it is very fast to check whether there were any changes. If `prevObj === obj`, you can be sure that nothing could have changed inside of it.
-* **New Features:** The new React features we're building rely on state being [treated like a snapshot.](/learn/state-as-a-snapshot) If you're mutating past versions of state, that may prevent you from using the new features.
-* **Requirement Changes:** Some application features, like implementing Undo/Redo, showing a history of changes, or letting the user reset a form to earlier values, are easier to do when nothing is mutated. This is because you can keep past copies of state in memory, and reuse them when appropriate. If you start with a mutative approach, features like this can be difficult to add later on.
-* **Simpler Implementation:** Because React does not rely on mutation, it does not need to do anything special with your objects. It does not need to hijack their properties, always wrap them into Proxies, or do other work at initialization as many "reactive" solutions do. This is also why React lets you put any object into state--no matter how large--without additional performance or correctness pitfalls.
+* **تصحيح الأخطاء (Debugging):** إذا استخدمت `console.log` ولم تعدّل الحالة مباشرةً، فلن تتأثر السجلات السابقة بالتغييرات الأحدث في الحالة. وبذلك يمكنك رؤية كيفية تغيّر الحالة بوضوح بين عمليات التصيير.
+* **التحسينات (Optimizations):** تعتمد [استراتيجيات التحسين](/reference/react/memo) الشائعة في React على تخطي العمل عندما تكون الخصائص (props) أو الحالة السابقة مطابقة للقيم الجديدة. إذا لم تعدّل الحالة مباشرةً، فسيكون التحقق من وجود تغييرات سريعًا جدًا. فإذا كانت `prevObj === obj`، يمكنك التأكد من عدم حدوث أي تغيير داخل الكائن.
+* **الميزات الجديدة (New Features):** تعتمد ميزات React الجديدة التي نعمل على تطويرها على [التعامل مع الحالة باعتبارها لقطة.](/learn/state-as-a-snapshot) إذا كنت تعدّل نسخًا سابقة من الحالة، فقد يمنعك ذلك من استخدام هذه الميزات.
+* **تغيّر المتطلبات (Requirement Changes):** يسهل تنفيذ بعض ميزات التطبيق، مثل التراجع/الإعادة (Undo/Redo)، أو عرض سجل التغييرات، أو السماح للمستخدم بإعادة النموذج إلى قيم سابقة، عندما لا تُعدّل الحالة مباشرةً. ويرجع ذلك إلى إمكانية الاحتفاظ بنسخ سابقة من الحالة في الذاكرة وإعادة استخدامها عند الحاجة. أما إذا بدأت بأسلوب يعتمد على التعديل المباشر، فقد يصبح من الصعب إضافة ميزات كهذه لاحقًا.
+* **بساطة التنفيذ (Simpler Implementation):** بما أن React لا يعتمد على التعديل المباشر، فلا يحتاج إلى القيام بأي شيء خاص بكائناتك. فهو لا يحتاج إلى اعتراض خصائصها، أو تغليفها دائمًا بكائنات Proxy، أو تنفيذ أعمال إضافية عند التهيئة كما تفعل كثير من الحلول «التفاعلية» (reactive). وهذا أيضًا هو سبب سماح React بوضع أي كائن في الحالة، مهما كان حجمه، دون التسبب في مشكلات إضافية في الأداء أو صحة السلوك.
 
-In practice, you can often "get away" with mutating state in React, but we strongly advise you not to do that so that you can use new React features developed with this approach in mind. Future contributors and perhaps even your future self will thank you!
+عمليًا، قد تتمكن أحيانًا من تعديل الحالة مباشرةً في React دون ملاحظة مشكلة، لكننا ننصحك بشدة بعدم فعل ذلك، حتى تتمكن من استخدام ميزات React الجديدة التي صُممت مع مراعاة هذا الأسلوب. وسيشكرك المساهمون الذين سيأتون بعدك، وربما أنت نفسك في المستقبل!
 
 </DeepDive>
 
 <Recap>
 
-* Treat all state in React as immutable.
-* When you store objects in state, mutating them will not trigger renders and will change the state in previous render "snapshots".
-* Instead of mutating an object, create a *new* version of it, and trigger a re-render by setting state to it.
-* You can use the `{...obj, something: 'newValue'}` object spread syntax to create copies of objects.
-* Spread syntax is shallow: it only copies one level deep.
-* To update a nested object, you need to create copies all the way up from the place you're updating.
-* To reduce repetitive copying code, use Immer.
+* تعامل مع جميع الحالات في React على أنها غير قابلة للتغيير.
+* عندما تخزّن كائنات في الحالة، فإن تعديلها مباشرةً لن يؤدي إلى تشغيل عمليات تصيير، وسيغيّر الحالة في «لقطات» التصيير السابقة.
+* بدلًا من تعديل كائن مباشرةً، أنشئ نسخة *جديدة* منه، وشغّل إعادة التصيير من خلال ضبط الحالة عليها.
+* يمكنك استخدام صياغة انتشار الكائنات `{...obj, something: 'newValue'}` لإنشاء نسخ من الكائنات.
+* تنفّذ صياغة الانتشار نسخًا سطحيًا؛ فهي تنسخ مستوى واحدًا فقط.
+* لتحديث كائن متداخل، عليك إنشاء نسخ جديدة لجميع الكائنات الواقعة في المسار من موضع التحديث حتى الكائن الأعلى.
+* لتقليل تكرار شيفرة النسخ، استخدم Immer.
 
 </Recap>
 
@@ -824,11 +824,11 @@ In practice, you can often "get away" with mutating state in React, but we stron
 
 <Challenges>
 
-#### Fix incorrect state updates {/*fix-incorrect-state-updates*/}
+#### أصلح تحديثات الحالة غير الصحيحة {/*fix-incorrect-state-updates*/}
 
-This form has a few bugs. Click the button that increases the score a few times. Notice that it does not increase. Then edit the first name, and notice that the score has suddenly "caught up" with your changes. Finally, edit the last name, and notice that the score has disappeared completely.
+يحتوي هذا النموذج على بعض الأخطاء. انقر عدة مرات على الزر الذي يزيد النتيجة. لاحظ أن النتيجة لا تزداد. ثم عدّل الاسم الأول، ولاحظ أن النتيجة «لحقت» فجأة بالتغييرات التي أجريتها. أخيرًا، عدّل اسم العائلة، ولاحظ أن النتيجة اختفت تمامًا.
 
-Your task is to fix all of these bugs. As you fix them, explain why each of them happens.
+مهمتك هي إصلاح جميع هذه الأخطاء. وأثناء إصلاحها، اشرح سبب حدوث كل واحد منها.
 
 <Sandpack>
 
@@ -896,7 +896,7 @@ input { margin-left: 5px; margin-bottom: 5px; }
 
 <Solution>
 
-Here is a version with both bugs fixed:
+إليك نسخة تم فيها إصلاح الخطأين:
 
 <Sandpack>
 
@@ -966,23 +966,23 @@ input { margin-left: 5px; margin-bottom: 5px; }
 
 </Sandpack>
 
-The problem with `handlePlusClick` was that it mutated the `player` object. As a result, React did not know that there's a reason to re-render, and did not update the score on the screen. This is why, when you edited the first name, the state got updated, triggering a re-render which _also_ updated the score on the screen.
+كانت المشكلة في `handlePlusClick` أنه عدّل الكائن `player` مباشرةً. ونتيجة لذلك، لم يعرف React أن هناك سببًا لإعادة التصيير، فلم يحدّث النتيجة على الشاشة. لهذا السبب، عندما عدّلت الاسم الأول، تحدّثت الحالة، مما أدى إلى إعادة التصيير، وهو ما حدّث النتيجة على الشاشة _أيضًا_.
 
-The problem with `handleLastNameChange` was that it did not copy the existing `...player` fields into the new object. This is why the score got lost after you edited the last name.
+كانت المشكلة في `handleLastNameChange` أنه لم ينسخ الحقول الموجودة في `...player` إلى الكائن الجديد. ولهذا فُقدت النتيجة بعد تعديل اسم العائلة.
 
 </Solution>
 
-#### Find and fix the mutation {/*find-and-fix-the-mutation*/}
+#### اعثر على التعديل المباشر وأصلحه {/*find-and-fix-the-mutation*/}
 
-There is a draggable box on a static background. You can change the box's color using the select input.
+يوجد مربع قابل للسحب فوق خلفية ثابتة. يمكنك تغيير لون المربع باستخدام حقل الاختيار.
 
-But there is a bug. If you move the box first, and then change its color, the background (which isn't supposed to move!) will "jump" to the box position. But this should not happen: the `Background`'s `position` prop is set to `initialPosition`, which is `{ x: 0, y: 0 }`. Why is the background moving after the color change?
+لكن يوجد خطأ. إذا حرّكت المربع أولًا ثم غيّرت لونه، فستنتقل الخلفية (التي يُفترض ألا تتحرك!) فجأة إلى موضع المربع. لكن لا ينبغي أن يحدث ذلك؛ إذ إن الخاصية `position` للمكوّن `Background` مضبوطة على `initialPosition`، وقيمتها `{ x: 0, y: 0 }`. فلماذا تتحرك الخلفية بعد تغيير اللون؟
 
-Find the bug and fix it.
+اعثر على الخطأ وأصلحه.
 
 <Hint>
 
-If something unexpected changes, there is a mutation. Find the mutation in `App.js` and fix it.
+إذا تغيّر شيء على نحو غير متوقع، فهناك تعديل مباشر. اعثر على موضع التعديل في `App.js` وأصلحه.
 
 </Hint>
 
@@ -1132,9 +1132,9 @@ select { margin-bottom: 10px; }
 
 <Solution>
 
-The problem was in the mutation inside `handleMove`. It mutated `shape.position`, but that's the same object that `initialPosition` points at. This is why both the shape and the background move. (It's a mutation, so the change doesn't reflect on the screen until an unrelated update--the color change--triggers a re-render.)
+كانت المشكلة في التعديل المباشر داخل `handleMove`. فقد عدّل `shape.position`، لكنه يشير إلى الكائن نفسه الذي تشير إليه `initialPosition`. ولهذا يتحرك كل من الشكل والخلفية. (إنه تعديل مباشر، لذلك لا يظهر التغيير على الشاشة إلا عندما يؤدي تحديث آخر غير مرتبط به — وهو تغيير اللون — إلى تشغيل إعادة التصيير.)
 
-The fix is to remove the mutation from `handleMove`, and use the spread syntax to copy the shape. Note that `+=` is a mutation, so you need to rewrite it to use a regular `+` operation.
+يكمن الإصلاح في إزالة التعديل المباشر من `handleMove`، واستخدام صياغة الانتشار لإنشاء نسخة من الشكل. لاحظ أن العامل `+=` يغيّر القيمة مباشرةً، لذلك عليك إعادة كتابة التعبير لاستخدام عملية الجمع العادية `+`.
 
 <Sandpack>
 
@@ -1287,9 +1287,9 @@ select { margin-bottom: 10px; }
 
 </Solution>
 
-#### Update an object with Immer {/*update-an-object-with-immer*/}
+#### حدّث كائنًا باستخدام Immer {/*update-an-object-with-immer*/}
 
-This is the same buggy example as in the previous challenge. This time, fix the mutation by using Immer. For your convenience, `useImmer` is already imported, so you need to change the `shape` state variable to use it.
+هذا هو المثال الذي يحتوي على الأخطاء نفسه من التحدي السابق. لكن هذه المرة، أصلح التعديل المباشر باستخدام Immer. لتسهيل المهمة عليك، استوردت `useImmer` مسبقًا؛ لذا ما عليك سوى تغيير متغير الحالة `shape` لاستخدامها.
 
 <Sandpack>
 
@@ -1456,7 +1456,7 @@ select { margin-bottom: 10px; }
 
 <Solution>
 
-This is the solution rewritten with Immer. Notice how the event handlers are written in a mutating fashion, but the bug does not occur. This is because under the hood, Immer never mutates the existing objects.
+هذا هو الحل بعد إعادة كتابته باستخدام Immer. لاحظ أن معالجات الأحداث مكتوبة بأسلوب يبدو وكأنه يعدّل الكائنات مباشرةً، لكن الخطأ لا يحدث. والسبب هو أن Immer لا تعدّل الكائنات الموجودة مسبقًا فعليًا في الخلفية.
 
 <Sandpack>
 
