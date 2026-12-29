@@ -1,11 +1,11 @@
 ---
-title: "The React Foundation: A New Home for React Hosted by the Linux Foundation"
+title: "مؤسسة React: بيت جديد لـ React تحت مظلة مؤسسة Linux"
 author: Matt Carroll
 date: 2026/02/24
-description: The React Foundation has officially launched, hosted by the Linux Foundation.
+description: أُطلقت مؤسسة React رسميًا تحت مظلة مؤسسة Linux.
 ---
 
-February 24, 2026 by [Matt Carroll](https://x.com/mattcarrollcode)
+24 فبراير 2026 بقلم [Matt Carroll](https://x.com/mattcarrollcode)
 
 ---
 
@@ -22,19 +22,19 @@ February 24, 2026 by [Matt Carroll](https://x.com/mattcarrollcode)
 
 <Intro>
 
-The React Foundation has officially launched, hosted by the Linux Foundation.
+أُطلقت مؤسسة React رسميًا تحت مظلة مؤسسة Linux.
 
 </Intro>
 
 ---
 
-[In October](/blog/2025/10/07/introducing-the-react-foundation), we announced our intent to form the React Foundation. Today, we're excited to share that the React Foundation has officially launched.
+أعلنّا [في أكتوبر](/blog/2025/10/07/introducing-the-react-foundation) عن نيتنا تأسيس مؤسسة React. واليوم، يسرّنا أن نعلن انطلاق مؤسسة React رسميًا.
 
-React, React Native, and supporting projects like JSX are no longer owned by Meta — they are now owned by the React Foundation, an independent foundation hosted by the Linux Foundation. You can read more in the [Linux Foundation's press release](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-react-foundation).
+لم تعد React وReact Native والمشاريع الداعمة مثل JSX مملوكة لشركة Meta؛ فقد انتقلت ملكيتها إلى مؤسسة React، وهي مؤسسة مستقلة تعمل تحت مظلة مؤسسة Linux. يمكنكم قراءة المزيد في [البيان الصحفي لمؤسسة Linux](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-react-foundation).
 
-### Founding Members {/*founding-members*/}
+### الأعضاء المؤسسون {/*founding-members*/}
 
-The React Foundation has eight Platinum founding members: **Amazon**, **Callstack**, **Expo**, **Huawei**, **Meta**, **Microsoft**, **Software Mansion**, and **Vercel**. **Huawei** has joined since [our announcement in October](/blog/2025/10/07/introducing-the-react-foundation). The React Foundation will be governed by a board of directors composed of representatives from each member, with [Seth Webster](https://sethwebster.com/) serving as executive director.
+تضم مؤسسة React ثمانية أعضاء مؤسسين من الفئة البلاتينية: **Amazon**، و**Callstack**، و**Expo**، و**Huawei**، و**Meta**، و**Microsoft**، و**Software Mansion**، و**Vercel**. وقد انضمت **Huawei** بعد [إعلاننا في أكتوبر](/blog/2025/10/07/introducing-the-react-foundation). وسيتولى إدارة مؤسسة React مجلس إدارة يضم ممثلين عن جميع الأعضاء، ويتولى [Seth Webster](https://sethwebster.com/) منصب المدير التنفيذي.
 
 <div style={{display: 'flex', justifyContent: 'center', margin: '2rem'}}>
   <picture >
@@ -47,21 +47,21 @@ The React Foundation has eight Platinum founding members: **Amazon**, **Callstac
   </picture>
 </div>
 
-### New Provisional Leadership Council {/*new-provisional-leadership-council*/}
+### مجلس قيادة مؤقت جديد {/*new-provisional-leadership-council*/}
 
-React's technical governance will always be independent from the React Foundation board — React's technical direction will continue to be set by the people who contribute to and maintain React. We have formed a provisional leadership council to determine this structure. We will share an update in the coming months.
+ستظل حوكمة React التقنية مستقلة عن مجلس إدارة مؤسسة React، وسيواصل المساهمون في React والقائمون على صيانتها تحديد توجهها التقني. وقد شكّلنا مجلس قيادة مؤقتًا لتحديد هذا الهيكل. وسنشارك آخر المستجدات خلال الأشهر المقبلة.
 
-### Next Steps {/*next-steps*/}
+### الخطوات التالية {/*next-steps*/}
 
-There is still work to do to complete the transition. In the coming months we will be:
+لا يزال هناك عمل يتعين إنجازه لإتمام الانتقال. وسنعمل خلال الأشهر المقبلة على:
 
-* Finalizing the technical governance structure for React
-* Transferring repositories, websites, and other infrastructure to the React Foundation
-* Exploring programs to support the React ecosystem
-* Kicking off planning for the next React Conf
+* استكمال وضع هيكل الحوكمة التقنية لـ React
+* نقل المستودعات والمواقع الإلكترونية وغيرها من البنية التحتية إلى مؤسسة React
+* دراسة برامج لدعم منظومة React
+* البدء في التخطيط لمؤتمر React Conf القادم
 
-We will share updates as this work progresses.
+سنشارك المستجدات مع تقدم هذا العمل.
 
-### Thank You {/*thank-you*/}
+### شكرًا لكم {/*thank-you*/}
 
-None of this would be possible without the thousands of contributors who have shaped React over the past decade. Thank you to our founding members, to every contributor who has opened a pull request, filed an issue, or helped someone learn React, and to the millions of developers who build with React every day. The React Foundation exists because of this community, and we're looking forward to building its future together.
+لم يكن أيٌّ من هذا ممكنًا لولا آلاف المساهمين الذين أسهموا في تشكيل React على مدار العقد الماضي. شكرًا لأعضائنا المؤسسين، ولكل مساهم قدّم طلب سحب، أو فتح مسألة، أو ساعد شخصًا على تعلّم React، ولملايين المطورين الذين يبنون تطبيقاتهم باستخدام React كل يوم. لقد قامت مؤسسة React بفضل هذا المجتمع، ونتطلع إلى بناء مستقبلها معًا.
